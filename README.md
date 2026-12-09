@@ -2,6 +2,8 @@
 
 面向中文摄影师的暗调电影感个人作品集与摄影存档网站模板。纯静态构建，无需后端与数据库，本地放入原片即可一键生成多尺寸 WebP 展示图与作品索引，直接部署到 Cloudflare Pages、Vercel 或任意静态主机。
 
+**在线体验：<https://life-gallery-delta.vercel.app>**
+
 ![life-gallery 动态预览](./docs/media/demo.gif)
 
 ## 核心体验

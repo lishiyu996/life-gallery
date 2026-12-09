@@ -1,0 +1,44 @@
+{
+  "name": "life-gallery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.29.2",
+  "scripts": {
+    "gallery:demo": "node ../03-工具脚本/build-gallery.mjs --demo",
+    "gallery:placeholder": "node ../03-工具脚本/build-gallery.mjs --demo",
+    "gallery:build": "node ../03-工具脚本/build-gallery.mjs",
+    "audio:analyze": "node ../03-工具脚本/analyze-audio.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "node ../03-工具脚本/check-prod-guard.mjs && tsc --noEmit && vite build",
+    "build:preview": "ALLOW_PLACEHOLDER_BUILD=1 tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.30",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "autoprefixer": "^10.4.0",
+    "exifr": "^7.1.3",
+    "gray-matter": "^4.0.3",
+    "postcss": "^8.5.0",
+    "sharp": "^0.34.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

@@ -17,8 +17,17 @@ out/
 *.log
 .upstream.local.json
 
+# 摄影师个人系列的高清原片不入库（但保留 .gitkeep 与 _demo 官方示例图）
+02-摄影存档/**/原图/*
+!02-摄影存档/**/原图/.gitkeep
+!02-摄影存档/_demo/**
+.DS_Store
+._*
+
 # 图片管线自动生成的网页展示资产（由脚本按需构建）
 web/public/gallery/*
 !web/public/gallery/.gitkeep
 web/src/data/gallery.json
-web/verify-output/
+
+# 维护者本地开源推进清单，不随模板发布
+开源进度清单.html

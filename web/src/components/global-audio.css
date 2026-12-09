@@ -1,0 +1,103 @@
+.corner-control {
+  position: fixed;
+  left: clamp(18px, 2.5vw, 31px);
+  bottom: clamp(18px, 3vh, 31px);
+  width: 57px;
+  height: 57px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 1002;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canvas-home {
+  left: calc(clamp(18px, 2.5vw, 31px) + 57px);
+  color: rgba(232, 226, 214, 0.75);
+}
+
+.corner-control:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+.control-disc {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #212121;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.32s ease;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.sound-btn.is-playing .control-disc {
+  background: #2a2a2a;
+}
+
+.canvas-home svg {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.38s;
+}
+
+@media (hover: hover) {
+  .canvas-home:hover svg {
+    color: rgba(232, 226, 214, 0.95);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .canvas-home:hover svg {
+    transform: translateX(-2px);
+  }
+}
+
+.sound-btn__icon {
+  position: relative;
+  z-index: 2;
+  width: 15px;
+  height: 15px;
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  transform: scaleY(0.15);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.sound-btn.is-playing .sound-btn__icon {
+  transform: scaleY(1);
+}
+
+.sound-btn__bar {
+  stroke: rgba(232, 226, 214, 0.48);
+  stroke-width: 2;
+  stroke-linecap: butt;
+  transition: stroke 0.32s ease;
+}
+
+.sound-btn.is-playing .sound-btn__bar {
+  stroke: rgba(232, 226, 214, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control-disc {
+    transform: none !important;
+    transition: background-color 0.12s;
+  }
+
+  .sound-btn__icon,
+  .sound-btn__bar {
+    transition-duration: 0.12s;
+  }
+}
